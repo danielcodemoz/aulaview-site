@@ -461,6 +461,14 @@
   menu?.addEventListener("click", () => setMenu(!panel.classList.contains("open")));
   panel?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
+  matchMedia("(max-width: 1100px)").addEventListener("change", () => setMenu(false));
+  addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel?.classList.contains("open")) {
+      setMenu(false);
+      menu?.focus();
+    }
+  });
+
   const header = document.querySelector(".site-header");
   const onScroll = () => header?.classList.toggle("is-stuck", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true });
