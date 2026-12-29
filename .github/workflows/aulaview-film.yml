@@ -1,8 +1,6 @@
 name: AulaView walkthrough
 on:
-  push:
-    branches: [codex/aulaview-demo-loop]
-    paths: ['.github/aulaview-demo/render.mjs','.github/workflows/aulaview-film.yml']
+  workflow_dispatch:
 permissions:
   actions: read
   contents: read
@@ -26,10 +24,11 @@ jobs:
         run: |
           cp .github/aulaview-demo/render.mjs render.mjs
           node render.mjs ${{ matrix.lang }}
-          base64 -w 6000 tour-review.jpg | sed 's/^/REVIEW /'
-          base64 -w 6000 aulaview-${{ matrix.lang }}.webp | sed 's/^/COVER /'
       - uses: actions/upload-artifact@v4
         with:
           name: aulaview-film-${{ matrix.lang }}
-          path: aulaview-*.mp4
+          path: |
+            aulaview-*.mp4
+            aulaview-*.webp
+            tour-review.jpg
           retention-days: 5

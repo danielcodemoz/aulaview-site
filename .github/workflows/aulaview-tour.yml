@@ -1,0 +1,38 @@
+name: AulaView demo checks
+on:
+  push:
+    branches: [codex/aulaview-demo-loop]
+    paths: ['js/aulaview-tour.js','css/aulaview-tour.css','index.html','.github/aulaview-demo/check.mjs','.github/workflows/aulaview-tour.yml']
+  pull_request:
+    branches: [main]
+    paths: ['js/aulaview-tour.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: windows-latest
+    timeout-minutes: 11
+    env:
+      LIVE: ${{ github.event_name != 'push' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save @playwright/test@1.65.1 vite@8.3.8
+      - run: node --check js/aulaview-tour.js
+      - run: node .github/aulaview-demo/check.mjs
+      - if: env.LIVE == 'true'
+        shell: bash
+        run: |
+          curl -fsSI https://aulaview.danielpro.dev/ | head -n 1
+          curl -fsS https://aulaview.danielpro.dev/ | grep -o 'js/aulaview-tour.js?v=1'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aulaview-preview
+          path: preview-*.jpg
+          retention-days: 3
