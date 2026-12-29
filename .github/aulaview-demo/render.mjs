@@ -22,7 +22,8 @@ function box(x,y,w,h,r,color,edge){
   if(edge){c.strokeStyle=edge;c.lineWidth=2;c.stroke()}
 }
 function txt(s,x,y,size=22,col=ink,weight=600,align='left'){
-  c.font=weight+' '+size+'px "Segoe UI"';c.textBaseline='middle';c.textAlign=align;c.fillStyle=col;c.fillText(String(s),x,y)
+  assert(size<60)
+  c.font=(weight>=700?'bold':weight>=600?'600':'normal')+' '+size+'px "Segoe UI"';c.textBaseline='middle';c.textAlign=align;c.fillStyle=col;c.fillText(String(s),x,y)
 }
 function icon(id,x,y,n=23){c.drawImage(icons[id],x,y-n/2,n,n)}
 function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
@@ -38,7 +39,7 @@ const captions=[
 ]
 const taps=[[1.65,582,237],[3.1,929,237],[5.71,512,99],[8.85,918,542],[11.67,719,99],[14.4,1030,604],[18.69,937,99],[20.56,899,535],[24.63,1139,99],[26.08,926,590]]
 const track=[[0,424,300],...taps.flatMap(([t,x,y])=>[[t,x,y],[t+.42,x,y]]),[29.6,424,300],[30,424,300]]
-const camera=[[0,1,0,0],[1.4,1.22,145,85],[3.3,1.22,145,85],[4.7,1,0,0],[5.85,1,0,0],[6.47,1.31,151,90],[9.14,1.31,151,90],[9.8,1,0,0],[18.7,1,0,0],[19.5,1.27,133,90],[22.95,1.27,133,90],[23.8,1,0,0],[24.8,1,0,0],[25.5,1.2,108,66],[28.35,1.2,108,66],[29.35,1,0,0]]
+const camera=[[0,1,0,0],[1.4,1.16,169,95],[3.3,1.16,169,95],[4.7,1,0,0],[5.85,1,0,0],[6.47,1.24,124,88],[9.14,1.24,124,88],[9.8,1,0,0],[18.7,1,0,0],[19.5,1.27,133,90],[22.95,1.27,133,90],[23.8,1,0,0],[24.8,1,0,0],[25.5,1.13,74,68],[28.35,1.13,74,68],[29.35,1,0,0]]
 function at(seq,t){
   const i=seq.findLastIndex(p=>p[0]<=t),a=seq[i],b=seq[i+1]||a
   return a.slice(1).map((p,j)=>p+(b[j+1]-p)*(a===b?0:smooth((t-a[0])/(b[0]-a[0]))))
@@ -57,7 +58,7 @@ function screen(x,y,i,t){
   }
   if(t>9.12&&t<11.5&&i<3){
     box(x+11,y+24,254,63,9,panel,mint);icon('message',x+25,y+55,24)
-    txt(L('Abram a ficha 1.','Open worksheet 1.'),x+59,y+54,19)
+    txt(L('Vamos começar!','Let’s begin!'),x+59,y+54,19)
   }
 }
 function room(t){
@@ -85,7 +86,7 @@ function room(t){
     const x=219+i%3*347,y=205+Math.floor(i/3)*223,on=i<chosen
     box(x,y,328,204,14,panel,on?mint:line)
     box(x+19,y+20,23,23,5,on?mint:line)
-    if(on)txt('✓',x+31,y+31,20,bg,800,'center')
+    if(on)txt('✓',x+31,y+31,20,bg,700,'center')
     dot(x+64,y+31,5,lime);txt('LAB-0'+(i+1),x+79,y+31,22)
     screen(x+26,y+56,i,t)
     txt([L('Documento','Document'),L('Folha de cálculo','Spreadsheet'),L('Navegador','Browser'),L('Apontamentos','Notes'),L('Código','Code'),L('Documento','Document')][i],x+24,y+180,19,sub)
@@ -108,7 +109,7 @@ function scenes(t){
     txt(L('Enviar aos seleccionados','Message selected computers'),272,278,34)
     txt('LAB-01    ·    LAB-02    ·    LAB-03',272,331,21,mint)
     box(272,368,735,104,11,bg,line)
-    const msg=L('Abram a ficha 1.','Open worksheet 1.')
+    const msg=L('Vamos começar!','Let’s begin!')
     const s=msg.slice(0,Math.floor(Math.max(0,t-6.24)*12))
     txt(s,294,415,30);box(299+c.measureText(s).width,398,3,36,1,mint)
     button(828,515,179,L('Enviar','Send'))
@@ -117,13 +118,13 @@ function scenes(t){
     c.save();c.globalAlpha=smooth((t-11.7)/.28)*smooth((17.87-t)/.32)
     box(0,135,1280,525,0,bg);box(177,160,926,484,16,'#f4f8fb')
     txt(L('INFORMÁTICA     /     SISTEMA BINÁRIO','COMPUTING     /     BINARY NUMBERS'),237,214,20,'#06786f',700)
-    txt(L('Como escrever 13 em binário?','How do we write 13 in binary?'),237,281,47,bg,750)
+    txt(L('Como escrever 13 em binário?','How do we write 13 in binary?'),237,281,43,bg,700)
     const next=t>=14.42
     ;[8,4,2,1].forEach((n,i)=>{
       const x=242+i*205,a=smooth((t-14.45-i*.28)/.3),on=i!==2
       box(x,344,182,141,15,a>.45?(on?'#0f766e':'#526079'):'#dce8f2')
       txt(n,x+91,385,32,a>.45?ink:'#30465e',600,'center')
-      txt(a>.45?Number(on):'?',x+91,440,52,a>.45?ink:'#0d5261',750,'center')
+      txt(a>.45?Number(on):'?',x+91,440,52,a>.45?ink:'#0d5261',700,'center')
     })
     if(t>15.62)txt('8 + 4 + 1 = 13',640,537,34,'#096d65',700,'center')
     txt(L('Sincronizado · 3 PCs','In sync · 3 PCs'),239,604,21,'#07645d')
@@ -180,7 +181,7 @@ for(let f=0;f<900;f++){
     const w=c.measureText(label).width+122
     c.translate((1280-w)/2,673+12*(1-alpha))
     box(0,0,w,73,37,'#123230','#287d73');box(10,10,53,53,27,mint)
-    txt('0'+(j+1),36,35,23,bg,800,'center');txt(label,82,35,34,ink,700)
+    txt('0'+(j+1),36,35,23,bg,700,'center');txt(label,82,35,34,ink,700)
     c.restore()
   }
   if(f===0)writeFileSync(name+'.webp',canvas.toBuffer('image/webp',92))
